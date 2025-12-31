@@ -1,0 +1,36 @@
+services:
+  app:
+    build: ./
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env.prod # Defaults to dev if ENV_FILE is not set
+    volumes:
+      - .:/app
+    depends_on:
+      - mongo
+    networks:
+      ssp: {}
+    environment:
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000,http://localhost:3001,https://ssp.catfile.me,https://ssplus.vercel.app,https://ssp-ruby.vercel.app,https://ssp-quang08s-projects.vercel.app/
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload --reload-dir /app  
+
+  mongo:
+    image: mongo
+    ports:
+      - "8004:27018"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      ssp: {}
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    command: ["mongod", "--bind_ip", "0.0.0.0", "--port", "27018", "--auth"]
+
+volumes:
+  mongo_data:
+
+networks:
+  ssp:
+    external: true

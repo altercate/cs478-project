@@ -1,0 +1,61 @@
+@startuml Hint Generation Flow
+
+actor User
+participant "FastAPI\n(rag_routes.py)" as API
+participant "RAG Service\n(rag_service.py)" as RAG
+participant "MongoDB" as DB
+participant "ColiVara API" as ColiVara
+participant "OpenAI API" as OpenAI
+
+== Hint Generation ==
+
+User -> API: POST /hint
+activate API
+
+API -> RAG: generate_hint(user_id, test_id, question_id, question_text)
+activate RAG
+
+RAG -> DB: find practice test
+activate DB
+DB --> RAG: test document
+deactivate DB
+
+RAG -> RAG: get_study_guide_context()
+activate RAG
+RAG -> DB: find study guide
+activate DB
+DB --> RAG: study guide document
+deactivate DB
+
+alt Study Guide Found
+    RAG -> ColiVara: get_page_content_from_colivara()
+    activate ColiVara
+    ColiVara --> RAG: page content
+    deactivate ColiVara
+else No Study Guide
+    RAG -> RAG: run_rag_pipeline()
+    activate RAG
+    RAG -> ColiVara: search()
+    activate ColiVara
+    ColiVara --> RAG: search results
+    deactivate ColiVara
+    deactivate RAG
+end
+
+RAG -> OpenAI: generate hint with context
+activate OpenAI
+OpenAI --> RAG: hint text
+deactivate OpenAI
+
+RAG -> DB: insert hint record
+activate DB
+DB --> RAG: inserted_id
+deactivate DB
+
+RAG --> API: hint text
+deactivate RAG
+
+API --> User: JSON response with hint
+deactivate API
+
+@enduml 

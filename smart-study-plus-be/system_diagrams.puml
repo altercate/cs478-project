@@ -1,0 +1,1041 @@
+@startuml Component Diagram
+title Smart Study+ - Component Diagram
+
+' Main Components
+package "Smart Study+ Backend" {
+  [FastAPI Application] as FastAPI
+  [User Management] as User
+  [Study Guide Management] as StudyGuide
+  [Test Management] as Test
+  [RAG AI Assistant] as RAG
+  [Analytics Engine] as Analytics
+}
+
+database "MongoDB" {
+  [User Collection] as UserDB
+  [Study Guide Collection] as StudyGuideDB
+  [Test Collection] as TestDB
+  [Question Collection] as QuestionDB
+  [Session Collection] as SessionDB
+  [RAG Collection] as RAGDB
+}
+
+cloud "External Services" {
+  [Colivara AI API] as ColivaraAPI
+  [OpenAI API] as OpenAIAPI
+}
+
+actor "Client Application" as Client
+
+' Connections
+Client <--> FastAPI : HTTP/REST
+
+FastAPI --> User
+FastAPI --> StudyGuide
+FastAPI --> Test
+FastAPI --> RAG
+FastAPI --> Analytics
+
+User --> UserDB
+User --> SessionDB
+StudyGuide --> StudyGuideDB
+StudyGuide --> QuestionDB
+Test --> TestDB
+Test --> QuestionDB
+RAG --> RAGDB
+RAG --> ColivaraAPI
+RAG --> OpenAIAPI
+Analytics --> UserDB
+Analytics --> TestDB
+Analytics --> StudyGuideDB
+Analytics --> SessionDB
+
+@enduml
+
+_______________
+
+@startuml Use Case Diagram
+title Smart Study+ - Use Case Diagram
+
+left to right direction
+actor Student as student
+actor Administrator as admin
+
+rectangle "Smart Study+ Platform" {
+  usecase "Create Account" as UC1
+  usecase "Track Study Time" as UC2
+  usecase "View Study Analytics" as UC3
+  usecase "Access Study Guides" as UC4
+  usecase "Take Practice Tests" as UC5
+  usecase "Review Test Results" as UC6
+  usecase "Get AI Hints" as UC7
+  usecase "Chat with AI Tutor" as UC8
+  usecase "Take Notes" as UC9
+  usecase "Generate Study Guides" as UC10
+  usecase "Create Practice Tests" as UC11
+  usecase "Manage Users" as UC12
+  usecase "Monitor System Usage" as UC13
+}
+
+student --> UC1
+student --> UC2
+student --> UC3
+student --> UC4
+student --> UC5
+student --> UC6
+student --> UC7
+student --> UC8
+student --> UC9
+
+admin --> UC10
+admin --> UC11
+admin --> UC12
+admin --> UC13
+admin --> UC4
+
+@enduml
+
+_______________
+
+@startuml ER Diagram
+title Smart Study+ - Entity Relationship Diagram
+
+entity User {
+  * user_id: String <<PK>>
+  --
+  name: String
+  email: String
+  created_at: DateTime
+  updated_at: DateTime
+}
+
+entity UserSession {
+  * session_id: String <<PK>>
+  --
+  user_id: String <<FK>>
+  session_start: DateTime
+  session_end: DateTime
+  duration_seconds: Number
+  device: String
+  is_anonymous: Boolean
+}
+
+entity StudyGuide {
+  * _id: ObjectId <<PK>>
+  --
+  title: String
+  content: String
+  topics: Array<String>
+  created_at: DateTime
+  file_name: String
+  collection_name: String
+}
+
+entity SlidesStudyGuide {
+  * guide_id: String <<PK>>
+  --
+  title: String
+  slides: Array<Object>
+  created_at: DateTime
+}
+
+entity Question {
+  * _id: ObjectId <<PK>>
+  --
+  text: String
+  options: Array<String>
+  correct_option: String
+  explanation: String
+  topic: String
+  difficulty: Number
+  study_guide_id: String <<FK>>
+}
+
+entity PracticeTest {
+  * _id: ObjectId <<PK>>
+  --
+  title: String
+  description: String
+  study_guide_id: String <<FK>>
+  questions: Array<ObjectId> <<FK>>
+  created_at: DateTime
+}
+
+entity TestResult {
+  * _id: ObjectId <<PK>>
+  --
+  user_id: String <<FK>>
+  test_id: String <<FK>>
+  score: Number
+  completed_at: DateTime
+  answers: Array<Object>
+  total_time_seconds: Number
+}
+
+entity UserNote {
+  * _id: ObjectId <<PK>>
+  --
+  user_id: String <<FK>>
+  question_id: String <<FK>>
+  note: String
+  created_at: DateTime
+  updated_at: DateTime
+}
+
+entity RAGHint {
+  * _id: ObjectId <<PK>>
+  --
+  user_id: String <<FK>>
+  test_id: String <<FK>>
+  question_id: String <<FK>>
+  hint: String
+  created_at: DateTime
+}
+
+entity ChatHistory {
+  * _id: ObjectId <<PK>>
+  --
+  user_id: String <<FK>>
+  test_id: String <<FK>>
+  question_id: String <<FK>>
+  messages: Array<Object>
+  created_at: DateTime
+  updated_at: DateTime
+}
+
+User ||--o{ UserSession
+User ||--o{ TestResult
+User ||--o{ UserNote
+
+StudyGuide ||--o{ Question
+StudyGuide ||--o{ PracticeTest
+
+SlidesStudyGuide ||--o{ PracticeTest
+
+PracticeTest }o--o{ Question
+PracticeTest ||--o{ TestResult
+
+Question ||--o{ RAGHint
+Question ||--o{ UserNote
+Question ||--o{ ChatHistory
+
+@enduml
+
+_______________
+
+@startuml Activity - Session Tracking
+title Smart Study+ - Session Tracking Activity
+
+start
+:User accesses application;
+
+if (User is authenticated?) then (yes)
+  :Use authenticated user_id;
+else (no)
+  :Generate anonymous ID;
+endif
+
+:Send session start request;
+:Backend creates session record;
+:User studies using the platform;
+
+fork
+  :User manually ends session;
+fork again
+  :User closes application;
+fork again
+  :Session times out (inactivity);
+end fork
+
+:Send session end request;
+:Backend calculates session duration;
+:Backend updates session record;
+:Analytics updated for user;
+
+stop
+@enduml
+
+_______________
+
+@startuml Activity - Taking Practice Test
+title Smart Study+ - Taking Practice Test Activity
+
+start
+:User selects a study guide;
+:User requests practice test;
+
+if (Practice tests exist?) then (yes)
+  :Display available practice tests;
+else (no)
+  :Generate new practice tests;
+  :Save practice tests to database;
+endif
+
+:User selects a practice test;
+:Backend serves test questions;
+
+:User answers questions;
+:User submits test;
+
+:Backend grades answers;
+:Backend calculates score and analytics;
+:Backend saves test results;
+
+:Display results to user;
+:Update user analytics;
+
+if (User wants to review?) then (yes)
+  :Show detailed answers and explanations;
+  if (User needs help?) then (yes)
+    :User requests AI hint;
+    :AI generates personalized hint;
+    :Display hint to user;
+  endif
+else (no)
+  :End test session;
+endif
+
+stop
+@enduml
+
+_______________
+
+@startuml Activity - AI Tutoring
+title Smart Study+ - AI Tutoring Activity
+
+start
+:User views a question;
+
+if (User needs help?) then (yes)
+  if (Hint exists?) then (yes)
+    :Fetch existing hint;
+  else (no)
+    :Request hint generation;
+    :AI analyzes question;
+    :AI generates hint;
+    :Save hint to database;
+  endif
+  :Display hint to user;
+  
+  if (User needs more help?) then (yes)
+    :User sends message to AI tutor;
+    :AI generates personalized response;
+    :Save conversation to history;
+    :Display response to user;
+    
+    while (User continues conversation?) is (yes)
+      :User sends follow-up message;
+      :AI analyzes conversation history;
+      :AI generates contextual response;
+      :Save to conversation history;
+      :Display response to user;
+    endwhile
+  endif
+endif
+
+:User attempts to answer question;
+
+stop
+@enduml
+
+_______________
+
+@startuml Activity - Study Guide Generation
+title Smart Study+ - Study Guide Generation Activity
+
+start
+:Admin uploads content file;
+:Admin specifies collection name;
+:Admin initiates study guide generation;
+
+:Backend processes file content;
+:AI extracts key topics and concepts;
+:AI generates study guide content;
+:AI creates assessment questions;
+
+:Save study guide to database;
+:Generate practice tests from study guide;
+:Save practice tests to database;
+
+:Notify admin of completion;
+:Study guide available to users;
+
+stop
+@enduml 
+_______________
+
+@startuml Sequence - User Registration and Session Claiming
+title Smart Study+ - User Registration and Session Claiming
+
+actor User
+participant "Frontend" as FE
+participant "Backend API" as API
+participant "MongoDB" as DB
+
+User -> FE: Start using app anonymously
+FE -> API: POST /api/user/session/start
+API -> DB: Create anonymous session
+DB --> API: Return session_id
+API --> FE: Return session details
+FE --> User: Show study interface
+
+User -> FE: Register account
+FE -> API: POST /api/user/create
+API -> DB: Create user record
+DB --> API: Return user details
+API --> FE: Return user info
+
+User -> FE: Claim anonymous sessions
+FE -> API: POST /api/user/claim-sessions
+API -> DB: Update sessions with user_id
+DB --> API: Return updated count
+API --> FE: Return success status
+FE --> User: Show claimed sessions
+
+@enduml
+_______________
+
+@startuml Sequence - Study Guide Generation and Practice Test
+title Smart Study+ - Study Guide Generation and Practice Test Flow
+
+actor Admin
+participant "Frontend" as FE
+participant "Backend API" as API
+participant "AI Service" as AI
+participant "MongoDB" as DB
+
+Admin -> FE: Upload content file
+FE -> API: POST /api/study-guide/generate
+API -> AI: Process content
+AI -> AI: Extract topics
+AI -> AI: Generate questions
+AI --> API: Return processed content
+API -> DB: Save study guide
+DB --> API: Return saved guide
+API --> FE: Return study guide
+
+Admin -> FE: Generate practice tests
+FE -> API: POST /api/study-guide/generate-practices
+API -> AI: Generate test questions
+AI --> API: Return test content
+API -> DB: Save practice tests
+DB --> API: Return saved tests
+API --> FE: Return practice tests
+
+@enduml
+
+_______________
+
+@startuml Activity - Analytics Generation
+title Smart Study+ - Analytics Generation Activity
+
+start
+:User completes study session;
+
+fork
+  :Calculate study time analytics;
+  :Aggregate session data;
+  :Update user study hours;
+fork again
+  :Process test results;
+  :Calculate performance metrics;
+  :Update topic performance;
+fork again
+  :Generate progress reports;
+  :Update completion rates;
+  :Calculate improvement trends;
+end fork
+
+:Combine analytics data;
+:Store in analytics collection;
+:Update user dashboard;
+
+if (User views analytics?) then (yes)
+  :Retrieve analytics data;
+  :Format for display;
+  :Show analytics dashboard;
+else (no)
+  :Keep data for later;
+endif
+
+stop
+@enduml
+_______________
+
+@startuml Activity - Content Processing Pipeline ******
+title Smart Study+ - Content Processing Pipeline
+
+start
+:Admin uploads content;
+
+if (Content type?) then (PDF/DOC)
+  :Extract text content;
+  :Parse document structure;
+else if (Slides) then
+  :Extract slide content;
+  :Parse slide structure;
+else (Text)
+  :Process raw text;
+endif
+
+:Clean and normalize content;
+:Identify key concepts;
+:Extract main topics;
+
+fork
+  :Generate study guide content;
+  :Format for readability;
+  :Add section headers;
+fork again
+  :Generate practice questions;
+  :Create answer options;
+  :Add explanations;
+fork again
+  :Create topic summaries;
+  :Generate key points;
+  :Add examples;
+end fork
+
+:Validate generated content;
+:Store in database;
+:Notify admin of completion;
+
+stop
+@enduml
+
+_______________
+
+@startuml Sequence - AI Tutoring Interaction
+title Smart Study+ - AI Tutoring Interaction Flow
+
+actor Student
+participant "Frontend" as FE
+participant "Backend API" as API
+participant "RAG Service" as RAG
+participant "OpenAI API" as OpenAI
+participant "MongoDB" as DB
+
+Student -> FE: View question
+Student -> FE: Request hint
+FE -> API: POST /api/rag/generate-hint
+API -> DB: Check existing hint
+alt Hint exists
+    DB --> API: Return cached hint
+else No hint
+    API -> RAG: Generate new hint
+    RAG -> OpenAI: Get AI response
+    OpenAI --> RAG: Return hint
+    RAG --> API: Process hint
+    API -> DB: Cache hint
+endif
+API --> FE: Return hint
+FE --> Student: Display hint
+
+Student -> FE: Ask follow-up question
+FE -> API: POST /api/rag/answer-chat
+API -> RAG: Process question
+RAG -> OpenAI: Get contextual response
+OpenAI --> RAG: Return answer
+RAG --> API: Process response
+API -> DB: Save to chat history
+API --> FE: Return answer
+FE --> Student: Display response
+
+@enduml
+
+_______________
+
+@startuml Sequence - Practice Test Flow
+title Smart Study+ - Practice Test Flow
+
+actor Student
+participant "Frontend" as FE
+participant "Backend API" as API
+participant "MongoDB" as DB
+participant "Analytics Engine" as Analytics
+
+Student -> FE: Select study guide
+FE -> API: GET /api/study-guide/practice/guide/{title}
+API -> DB: Fetch practice tests
+DB --> API: Return available tests
+API --> FE: Display test options
+
+Student -> FE: Start practice test
+FE -> API: GET /api/study-guide/practice/{test_id}
+API -> DB: Fetch test questions
+DB --> API: Return test content
+API --> FE: Display questions
+
+loop For each question
+    Student -> FE: Answer question
+    FE -> API: POST /api/study-guide/practice/submit
+    API -> DB: Save answer
+    API -> Analytics: Process answer
+    Analytics --> API: Return feedback
+    API --> FE: Show immediate feedback
+end
+
+Student -> FE: Complete test
+FE -> API: Finalize test submission
+API -> Analytics: Generate test analytics
+Analytics --> API: Return results
+API -> DB: Save test results
+API --> FE: Display final results
+FE --> Student: Show performance summary
+
+@enduml 
+_______________
+
+@startuml Study Guide Generation Sequence
+title Smart Study+ - Study Material Generation Sequence
+
+actor User
+participant "Notebook" as NB
+participant "RAG Client\n(ColiVara)" as RAG
+participant "LLM Client\n(OpenAI)" as LLM
+database "Document Collection" as DB
+
+User -> NB: Request quiz generation
+NB -> RAG: get_existing_document()
+RAG -> DB: List documents in collection
+DB --> RAG: Return document list
+RAG --> NB: Return document name/ID
+
+NB -> RAG: Get document with pages
+RAG -> DB: Retrieve document and page images
+DB --> RAG: Return document with base64 images
+RAG --> NB: Return document with pages
+
+NB -> LLM: Extract structured study material
+LLM --> NB: Return StudyMaterialExtractionSlides
+
+loop For each topic
+  NB -> LLM: generate_quizzes_for_topics()
+  LLM --> NB: Return TopicQuiz
+end
+
+NB -> NB: Combine study materials and quizzes
+NB --> User: Display JSON output
+
+@enduml
+
+_______________
+
+@startuml Study Guide Generation Pipeline
+title Smart Study+ - Study Material Generation Pipeline
+
+start
+
+:Initialize RAG (ColiVara) and LLM (OpenAI) clients;
+
+:Retrieve document from collection;
+note right: get_existing_document() function
+
+if (Document retrieved?) then (yes)
+  :Get document with expanded pages;
+  
+  fork
+    :Extract structured study material;
+    note right: extract_text_from_existing_document2()
+    :Parse document into topics;
+    :Validate against StudyMaterialExtractionSlides schema;
+  fork again
+    :Generate quizzes for each topic;
+    note right: generate_quizzes_for_topics()
+    :Create multiple-choice questions;
+    :Validate against TopicQuiz schema;
+  end fork
+  
+  :Combine study material and quizzes;
+  :Format as structured JSON;
+  
+else (no)
+  :Log document not found error;
+  stop
+endif
+
+:Store or display generated content;
+
+stop
+@enduml
+
+_______________
+
+@startuml Sequence - Generate Practice Tests
+title Smart Study+ - Generate Practice Tests Sequence
+
+actor "User/Admin" as User
+participant "Frontend" as FE
+participant "Backend API" as API
+participant "Study Guide Service" as SGS
+participant "AI Service" as AI
+participant "MongoDB" as DB
+
+User -> FE: Request to generate practice tests
+activate FE
+
+FE -> API: POST /api/study-guide/generate-practices
+activate API
+
+API -> SGS: Call generatePracticeTests()
+activate SGS
+
+SGS -> DB: Get study guide content
+activate DB
+DB --> SGS: Return study guide content
+deactivate DB
+
+SGS -> AI: Generate questions from content
+activate AI
+
+AI -> AI: Extract key concepts
+AI -> AI: Create questions for each concept
+AI -> AI: Generate answer options
+AI -> AI: Mark correct answers
+AI --> SGS: Return generated questions
+deactivate AI
+
+SGS -> SGS: Organize questions into tests
+SGS -> SGS: Assign topics to questions
+SGS -> SGS: Calculate estimated duration
+
+SGS -> DB: Save practice tests
+activate DB
+DB --> SGS: Confirm tests saved
+deactivate DB
+
+SGS --> API: Return generated test data
+deactivate SGS
+
+API --> FE: Return success with test details
+deactivate API
+
+
+FE --> User: Display generated practice tests
+deactivate FE
+
+@enduml
+
+_______________
+
+@startuml Sequence - Practice Test Submission
+title Smart Study+ - Practice Test Submission Sequence
+
+actor Student
+participant "Frontend" as FE
+participant "Backend API" as API
+participant "Database" as DB
+participant "Analytics Engine" as Analytics
+
+Student -> FE: Submit completed practice test
+activate FE
+
+FE -> API: POST /api/study-guide/practice/submit
+activate API
+note right
+  {
+    "user_id": "user123",
+    "test_id": "test456",
+    "study_guide_id": "guide789",
+    "answers": [
+      {
+        "question_id": "0",
+        "user_answer": "A",
+        "notes": "My understanding..."
+      },
+      ...
+    ],
+    "started_at": "2023-03-10T14:30:00Z"
+  }
+end note
+
+API -> DB: Check for existing submission
+activate DB
+DB --> API: Return submission status
+deactivate DB
+
+alt Submission already exists
+    API --> FE: Return 400 Error
+    FE --> Student: Show "Already completed" message
+else No existing submission
+    API -> DB: Retrieve practice test
+    activate DB
+    DB --> API: Return test with questions
+    deactivate DB
+    
+    API -> DB: Retrieve study guide
+    activate DB
+    DB --> API: Return study guide info
+    deactivate DB
+    
+    API -> API: Grade answers
+    note right
+      For each answer:
+      - Find corresponding question
+      - Compare user answer with correct answer
+      - Mark as correct/incorrect
+      - Calculate score and accuracy
+    end note
+    
+    API -> API: Calculate time taken
+    API -> API: Format evaluation results
+    
+    API -> DB: Save submission
+    activate DB
+    DB --> API: Confirm saved
+    deactivate DB
+    
+    API -> Analytics: update_user_test_analytics()
+    activate Analytics
+    Analytics -> DB: Retrieve all user submissions
+    DB --> Analytics: Return submissions
+    Analytics -> DB: Update user analytics
+    DB --> Analytics: Confirm update
+    deactivate Analytics
+    
+    API -> Analytics: update_study_guide_analytics()
+    activate Analytics
+    Analytics -> DB: Retrieve study guide submissions
+    DB --> Analytics: Return submissions
+    Analytics -> DB: Update study guide analytics
+    DB --> Analytics: Confirm update
+    deactivate Analytics
+    
+    API --> FE: Return submission results
+    note left
+      {
+        "submission_id": "sub123",
+        "user_id": "user123",
+        "test_id": "test456",
+        "study_guide_id": "guide789",
+        "score": 8,
+        "accuracy": 80,
+        "total_questions": 10,
+        "time_taken": 420.5,
+        "status": "completed",
+        "questions": [...]
+      }
+    end note
+endif
+
+FE --> Student: Display detailed results with correct/incorrect answers
+deactivate API
+deactivate FE
+
+@enduml
+
+@startuml Activity - Practice Test Submission
+title Smart Study+ - Practice Test Submission Activity
+
+start
+
+:User completes practice test;
+:User submits test answers;
+
+:System receives submission with user_id, test_id, study_guide_id, and answers;
+
+:Check for existing submission;
+if (Submission exists?) then (yes)
+  :Return error: Test already completed;
+  stop
+else (no)
+  :Retrieve practice test details;
+  
+  if (Test exists?) then (yes)
+    :Retrieve study guide information;
+    
+    if (Study guide exists?) then (yes)
+      :Initialize grading process;
+      
+      :Set counters (correct_count = 0, total_questions = test.length);
+      
+      partition "Evaluate Answers" {
+        :Get first answer;
+        while (More answers to evaluate?) is (yes)
+          :Find question matching answer.question_id;
+          
+          if (Question found?) then (yes)
+            :Compare user_answer with correct answer;
+            
+            if (Answer is correct?) then (yes)
+              :Mark answer as correct;
+              :Increment correct_count;
+            else (no)
+              :Mark answer as incorrect;
+              :Add to wrong questions list;
+            endif
+            
+            :Add question details to evaluated questions;
+          endif
+          
+          :Get next answer;
+        endwhile (no)
+      }
+      
+      :Calculate score and accuracy;
+      :Calculate time taken (submitted_at - started_at);
+      
+      :Create submission document;
+      :Save submission to database;
+      
+      fork
+        :Update user test analytics;
+        :Calculate overall user performance;
+        :Identify user weak areas;
+        :Update user learning profile;
+      fork again
+        :Update study guide analytics;
+        :Calculate guide-specific metrics;
+        :Identify troublesome questions;
+        :Update study guide performance data;
+      end fork
+      
+      :Prepare response with detailed results;
+      :Return submission results;
+      
+    else (no)
+      :Return error: Study guide not found;
+    endif
+  else (no)
+    :Return error: Practice test not found;
+  endif
+endif
+
+:User views detailed results with explanations;
+
+stop
+
+@enduml 
+
+_______________
+
+@startuml Hint Generation Flow
+
+actor User
+participant "FastAPI\n(rag_routes.py)" as API
+participant "RAG Service\n(rag_service.py)" as RAG
+participant "MongoDB" as DB
+participant "ColiVara API" as ColiVara
+participant "OpenAI API" as OpenAI
+
+== Hint Generation ==
+
+User -> API: POST /hint
+activate API
+
+API -> RAG: generate_hint(user_id, test_id, question_id, question_text)
+activate RAG
+
+RAG -> DB: find practice test
+activate DB
+DB --> RAG: test document
+deactivate DB
+
+RAG -> RAG: get_study_guide_context()
+activate RAG
+RAG -> DB: find study guide
+activate DB
+DB --> RAG: study guide document
+deactivate DB
+
+alt Study Guide Found
+    RAG -> ColiVara: get_page_content_from_colivara()
+    activate ColiVara
+    ColiVara --> RAG: page content
+    deactivate ColiVara
+else No Study Guide
+    RAG -> RAG: run_rag_pipeline()
+    activate RAG
+    RAG -> ColiVara: search()
+    activate ColiVara
+    ColiVara --> RAG: search results
+    deactivate ColiVara
+    deactivate RAG
+end
+
+RAG -> OpenAI: generate hint with context
+activate OpenAI
+OpenAI --> RAG: hint text
+deactivate OpenAI
+
+RAG -> DB: insert hint record
+activate DB
+DB --> RAG: inserted_id
+deactivate DB
+
+RAG --> API: hint text
+deactivate RAG
+
+API --> User: JSON response with hint
+deactivate API
+
+@enduml
+
+_______________
+
+@startuml AI Chat Flow
+
+actor User
+participant "FastAPI\n(rag_routes.py)" as API
+participant "RAG Service\n(rag_service.py)" as RAG
+participant "MongoDB" as DB
+participant "OpenAI API" as OpenAI
+
+== AI Chat ==
+
+User -> API: POST /chat
+activate API
+
+API -> RAG: generate_answer_with_history(user_id, test_id, question_id, message)
+activate RAG
+
+RAG -> DB: find practice test
+activate DB
+DB --> RAG: test document
+deactivate DB
+
+RAG -> DB: find chat history
+activate DB
+DB --> RAG: chat history
+deactivate DB
+
+RAG -> RAG: get_study_guide_context()
+activate RAG
+RAG -> DB: find study guide
+activate DB
+DB --> RAG: study guide document
+deactivate DB
+deactivate RAG
+
+RAG -> RAG: check_duplicate_question()
+activate RAG
+RAG -> DB: find existing answers
+activate DB
+DB --> RAG: existing answers
+deactivate DB
+deactivate RAG
+
+alt Duplicate Found
+    RAG --> API: existing answer
+    deactivate RAG
+    API --> User: JSON response with existing answer
+    deactivate API
+else No Duplicate
+    RAG -> OpenAI: generate answer with context and history
+    activate OpenAI
+    OpenAI --> RAG: answer text
+    deactivate OpenAI
+
+    RAG -> DB: insert chat record
+    activate DB
+    DB --> RAG: inserted_id
+    deactivate DB
+
+    RAG --> API: answer text
+    deactivate RAG
+
+    API --> User: JSON response with answer
+    deactivate API
+end
+
+@enduml

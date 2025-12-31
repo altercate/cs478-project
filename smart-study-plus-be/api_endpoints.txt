@@ -1,0 +1,551 @@
+# Smart Study+ API Endpoints
+
+## User Routes
+
+### POST /api/user/session/start
+- **Description**: Start a user session to track usage time
+- **Request Schema**:
+  ```json
+  {
+    "user_id": "string", // Optional, anonymous ID generated if not provided
+    "device": "string"   // Device type (e.g., "browser", "mobile")
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "session_id": "string",
+    "session_start": "string (ISO datetime)",
+    "status": "success"
+  }
+  ```
+
+### POST /api/user/session/end
+- **Description**: End a user session and calculate duration
+- **Request Schema**:
+  ```json
+  {
+    "session_id": "string",
+    "user_id": "string" // Optional in body, can be provided as query param
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "session_id": "string",
+    "session_start": "string (ISO datetime)",
+    "session_end": "string (ISO datetime)",
+    "duration_seconds": "number",
+    "status": "success"
+  }
+  ```
+
+### GET /api/user/study-hours/{user_id}
+- **Description**: Get study hours analytics for a user
+- **Query Parameters**:
+  - `start_date`: Optional, filter by start date (format: YYYY-MM-DD)
+  - `end_date`: Optional, filter by end date (format: YYYY-MM-DD)
+  - `include_ongoing`: Optional boolean, include sessions without end time
+  - `aggregate_by`: Optional, aggregate results by "day", "week", or "month"
+  - `include_anonymous`: Optional boolean, include anonymous sessions
+- **Response**:
+  ```json
+  {
+    "total_hours": "number",
+    "total_sessions": "number",
+    "study_history": [
+      {
+        "date": "string (YYYY-MM-DD or period)",
+        "duration_hours": "number",
+        "session_count": "number"
+      }
+    ]
+  }
+  ```
+
+### GET /api/user/test-analytics/{user_id}
+- **Description**: Get test performance analytics for a user
+- **Response**:
+  ```json
+  {
+    "total_questions": "number",
+    "total_correct": "number",
+    "average_score": "number",
+    "completion_rate": "number",
+    "topic_performance": [
+      {
+        "topic": "string",
+        "score": "number",
+        "questions_count": "number"
+      }
+    ]
+  }
+  ```
+
+### GET /api/user/test-analytics/{user_id}/{study_guide_id}
+- **Description**: Get study guide-specific analytics for a user
+- **Response**:
+  ```json
+  {
+    "study_guide_id": "string",
+    "title": "string",
+    "total_questions": "number",
+    "total_correct": "number",
+    "average_score": "number",
+    "completion_rate": "number",
+    "topic_performance": [
+      {
+        "topic": "string",
+        "score": "number",
+        "questions_count": "number"
+      }
+    ],
+    "practice_test_results": [
+      {
+        "test_id": "string",
+        "title": "string",
+        "score": "number",
+        "completed_at": "string (ISO datetime)"
+      }
+    ]
+  }
+  ```
+
+### GET /api/user/all
+- **Description**: Get a list of all users
+- **Response**:
+  ```json
+  [
+    {
+      "user_id": "string",
+      "name": "string",
+      "email": "string",
+      "created_at": "string (ISO datetime)"
+    }
+  ]
+  ```
+
+### GET /api/user/{user_id}
+- **Description**: Get user details
+- **Response**:
+  ```json
+  {
+    "user_id": "string",
+    "name": "string",
+    "email": "string",
+    "created_at": "string (ISO datetime)"
+  }
+  ```
+
+### PUT /api/user/{user_id}
+- **Description**: Update user information
+- **Request Schema**:
+  ```json
+  {
+    "name": "string", // Optional
+    "email": "string" // Optional
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "user_id": "string",
+    "name": "string",
+    "email": "string",
+    "created_at": "string (ISO datetime)",
+    "updated_at": "string (ISO datetime)"
+  }
+  ```
+
+### POST /api/user/notes
+- **Description**: Save a user's note for a question
+- **Request Schema**:
+  ```json
+  {
+    "question_id": "string",
+    "note": "string",
+    "user_id": "string"
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "status": "success",
+    "message": "Note saved successfully"
+  }
+  ```
+
+### POST /api/user/create
+- **Description**: Create a new user
+- **Request Schema**:
+  ```json
+  {
+    "user_id": "string",
+    "name": "string",
+    "email": "string"
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "user_id": "string",
+    "name": "string",
+    "email": "string",
+    "created_at": "string (ISO datetime)"
+  }
+  ```
+
+### POST /api/user/claim-sessions
+- **Description**: Claim anonymous sessions for a registered user
+- **Request Schema**:
+  ```json
+  {
+    "anonymous_id": "string",
+    "user_id": "string"
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "claimed_sessions": "number",
+    "status": "success"
+  }
+  ```
+
+### GET /api/user/auth-status
+- **Description**: Check authentication status of a user
+- **Query Parameters**:
+  - `user_id`: Optional, the Supabase ID of the user to check
+- **Response**:
+  ```json
+  {
+    "authenticated": "boolean",
+    "user_id": "string",
+    "supabase_id": "string",
+    "username": "string",
+    "email": "string",
+    "display_name": "string"
+  }
+  ```
+  or if not authenticated:
+  ```json
+  {
+    "authenticated": false,
+    "message": "string",
+    "debug": "string"
+  }
+  ```
+
+### GET /api/user/test-create
+- **Description**: Test endpoint to verify the user creation API is accessible
+- **Response**:
+  ```json
+  {
+    "message": "User creation API is working"
+  }
+  ```
+
+### GET /api/user/test-analytics/all/{user_id}
+- **Description**: Retrieve test analytics for a user across all study guides
+- **Response**:
+  ```json
+  {
+    "user_id": "string",
+    "study_guides": [
+      {
+        "study_guide_id": "string",
+        "study_guide_title": "string",
+        "study_guide_description": "string",
+        "total_tests": "number",
+        "average_score": "number",
+        "average_accuracy": "number",
+        "recent_wrong_questions": [
+          {
+            "question_id": "string",
+            "question": "string",
+            "user_choice": "string",
+            "correct_answer": "string", 
+            "user_answer_text": "string",
+            "correct_answer_text": "string",
+            "wrong_count": "number"
+          }
+        ],
+        "weekly_progress": [
+          {
+            "week_start": "string (ISO datetime)",
+            "average_accuracy": "number"
+          }
+        ],
+        "latest_test": {
+          "test_id": "string",
+          "score": "number",
+          "accuracy": "number",
+          "submitted_at": "string (ISO datetime)",
+          "questions": [
+            {
+              "question_id": "string",
+              "question": "string",
+              "user_answer": "string",
+              "is_correct": "boolean"
+            }
+          ]
+        },
+        "guide_type": "string" // "regular" or "slides"
+      }
+    ],
+    "total_study_guides": "number"
+  }
+  ```
+  or if no data:
+  ```json
+  {
+    "user_id": "string",
+    "study_guides": [],
+    "message": "No test data available for any study guide."
+  }
+  ```
+
+## RAG (Retrieval Augmented Generation) Routes
+
+### POST /api/rag/fetch-hint
+- **Description**: Fetch a previously generated hint
+- **Request Schema**:
+  ```json
+  {
+    "user_id": "string",
+    "test_id": "string",
+    "question_id": "string"
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "hint": "string", // or null if not found
+    "status": "success",
+    "found": "boolean"
+  }
+  ```
+
+### POST /api/rag/generate-hint
+- **Description**: Generate a new hint for a question
+- **Request Schema**:
+  ```json
+  {
+    "user_id": "string",
+    "test_id": "string",
+    "question_id": "string",
+    "question_text": "string"
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "hint": "string",
+    "status": "success",
+    "from_cache": "boolean"
+  }
+  ```
+
+### POST /api/rag/answer-chat
+- **Description**: Chat with AI for answer support
+- **Request Schema**:
+  ```json
+  {
+    "user_id": "string",
+    "test_id": "string",
+    "question_id": "string",
+    "user_message": "string"
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "answer": "string",
+    "chat_history": [
+      {
+        "role": "string", // "user" or "assistant"
+        "content": "string",
+        "timestamp": "string (ISO datetime)"
+      }
+    ]
+  }
+  ```
+
+### POST /api/rag/chat-history
+- **Description**: Get chat history for a question
+- **Request Schema**:
+  ```json
+  {
+    "user_id": "string",
+    "test_id": "string",
+    "question_id": "string"
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "chat_history": [
+      {
+        "role": "string", // "user" or "assistant"
+        "content": "string",
+        "timestamp": "string (ISO datetime)"
+      }
+    ]
+  }
+  ```
+
+## Study Guide Routes
+
+### POST /api/study-guide/generate
+- **Description**: Generate and store a study guide from a source file
+- **Request Schema**:
+  ```json
+  {
+    "file_name": "string",
+    "collection_name": "string"
+  }
+  ```
+- **Response**: Returns the generated study guide object
+
+### GET /api/study-guide/latest
+- **Description**: Retrieve the latest generated study guide
+- **Response**: Returns the most recently created study guide
+
+### GET /api/study-guide/all
+- **Description**: Retrieve all study guides (titles and IDs only)
+- **Response**:
+  ```json
+  {
+    "study_guides": [
+      {
+        "study_guide_id": "string",
+        "title": "string"
+      }
+    ]
+  }
+  ```
+
+### GET /api/study-guide/slides
+- **Description**: Retrieve all slides-based study guides
+- **Response**:
+  ```json
+  {
+    "study_guides": [
+      {
+        "guide_id": "string",
+        "title": "string",
+        "created_at": "string (ISO datetime)"
+      }
+    ]
+  }
+  ```
+
+### GET /api/study-guide/slides/{guide_id}
+- **Description**: Retrieve a specific slides-based study guide by ID
+- **Response**: Returns the complete study guide object
+
+### GET /api/study-guide/{title}
+- **Description**: Get a study guide by title
+- **Response**: Returns the complete study guide object
+
+### POST /api/study-guide/generate-practices
+- **Description**: Generate practice tests from a study guide
+- **Request Schema**:
+  ```json
+  {
+    "study_guide_title": "string",
+    "num_practice_tests": "number" // Optional, default is 1
+  }
+  ```
+- **Response**: Returns the generated practice test(s)
+
+### GET /api/study-guide/practice/guide/{study_guide_title}
+- **Description**: Get practice tests for a specific study guide
+- **Response**: Returns list of practice tests associated with the study guide
+
+### GET /api/study-guide/practice/guide/slides/{guide_id}
+- **Description**: Get practice tests for a slides-based study guide
+- **Response**: Returns list of practice tests associated with the slides study guide
+
+### GET /api/study-guide/practice/{practice_test_id}
+- **Description**: Get a practice test by ID
+- **Response**: Returns the complete practice test with questions
+
+### POST /api/study-guide/practice/submit
+- **Description**: Submit answers for a practice test
+- **Request Schema**:
+  ```json
+  {
+    "user_id": "string",
+    "test_id": "string",
+    "answers": [
+      {
+        "question_id": "string",
+        "selected_option": "string",
+        "is_correct": "boolean",
+        "time_spent_seconds": "number" // Optional
+      }
+    ]
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "test_id": "string",
+    "score": "number",
+    "total_questions": "number",
+    "correct_answers": "number",
+    "topic_performance": [
+      {
+        "topic": "string",
+        "score": "number",
+        "questions_count": "number"
+      }
+    ]
+  }
+  ```
+
+### GET /api/study-guide/practice/results/{user_id}
+- **Description**: Get all test results for a user
+- **Response**: Returns all test results for the user
+
+### GET /api/study-guide/practice/results/{user_id}/{test_id}
+- **Description**: Get a specific test result for a user
+- **Response**: Returns detailed test result including answers
+
+### GET /api/study-guide/results/guide/{study_guide_id}
+- **Description**: Get all test results for a study guide
+- **Query Parameters**:
+  - `user_id`: Optional, filter results by user
+- **Response**: Returns aggregated test results for the study guide
+
+### POST /api/study-guide/slides/generate-practices
+- **Description**: Generate practice tests from a slides-based study guide
+- **Request Schema**:
+  ```json
+  {
+    "guide_id": "string"
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "practice_tests": [
+      {
+        "test_id": "string",
+        "title": "string",
+        "description": "string",
+        "study_guide_id": "string",
+        "created_at": "string (ISO datetime)",
+        "question_count": "number",
+        "estimated_duration_minutes": "number",
+        "topics": ["string", "string"]
+      }
+    ],
+    "status": "success",
+    "message": "Successfully generated practice tests"
+  }
+  ```
+
+
+

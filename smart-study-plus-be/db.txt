@@ -1,0 +1,1021 @@
+1. study_guides collection
+[{
+  "_id": {
+    "$oid": "67cdb404678a1f223fe54cb0"
+  },
+  "title": "Introduction To Computing",
+  "chapters": [
+    {
+      "title": "Computing",
+      "sections": [
+        {
+          "title": "Processes, Procedures, and Computers",
+          "concepts": [
+            {
+              "concept": "Information Processes",
+              "quizzes": {
+                "multiple_choice": [
+                  {
+                    "question": "Which of the following sequences correctly represents the basic stages of information processing?",
+                    "choices": {
+                      "A": "Input, Processing, Output, Feedback",
+                      "B": "Input, Output, Processing, Feedback",
+                      "C": "Output, Processing, Input, Feedback",
+                      "D": "Feedback, Input, Output, Processing"
+                    },
+                    "correct": "A",
+                    "explanation": "The basic stages of information processing are: Input (collection of data), Processing (converting data into usable information), Output (presenting information), and Feedback (evaluating and refining the process)."
+                  },
+                  {
+                    "question": "What is the primary purpose of feedback in information processes?",
+                    "choices": {
+                      "A": "To increase the speed of data input",
+                      "B": "To revise and improve the process",
+                      "C": "To enhance the design of output forms",
+                      "D": "To streamline technological resources"
+                    },
+                    "correct": "B",
+                    "explanation": "Feedback is used to evaluate and refine processes, ensuring effective and efficient information production."
+                  },
+                  {
+                    "question": "Which of the following best describes data processing?",
+                    "choices": {
+                      "A": "The interpretation of processed information",
+                      "B": "The transmission of data over networks",
+                      "C": "The manipulation of collected data to produce meaningful information",
+                      "D": "The generation of random data points"
+                    },
+                    "correct": "C",
+                    "explanation": "Data processing involves the manipulation of raw data to produce meaningful and useful information, typically by means of algorithms or computational methods."
+                  },
+                  {
+                    "question": "What distinguishes information from raw data in the context of information processes?",
+                    "choices": {
+                      "A": "Information is always numeric",
+                      "B": "Information is always stored digitally",
+                      "C": "Information is data that has been processed to be useful",
+                      "D": "Information cannot be altered once created"
+                    },
+                    "correct": "C",
+                    "explanation": "Information is derived by processing raw data, adding context, meaning, and value that make it useful for decision-making."
+                  }
+                ]
+              }
+            },
+            {
+              "concept": "Physical Processes",
+              "quizzes": {
+                "multiple_choice": [ ....
+
+__________________________________________________________________________________________
+
+2. study_guides_slides collection
+[{
+  "_id": {
+    "$oid": "67e2a9de4976f98ce6db833a"
+  },
+  "title": "Decision Trees and Random Forests",
+  "topics": [
+    {
+      "title": "Introduction to Decision Trees",
+      "key_points": [
+        "A tree-like model that illustrates a series of events leading to certain decisions.",
+        "Each node represents a test on an attribute, and each branch is an outcome of that test."
+      ],
+      "explanation": "Decision trees are used to model decisions and their possible consequences, including chance event outcomes, resource costs, and utility. They are a popular tool in machine learning for classification and regression tasks.",
+      "source_pages": [
+        1,
+        2,
+        3
+      ],
+      "source_texts": [
+        "A tree-like model that illustrates series of events leading to certain decisions.",
+        "Each node represents a test on an attribute and each branch is an outcome of that test."
+      ],
+      "quizzes": [
+        {
+          "topic": "Introduction to Decision Trees",
+          "quizzes": {
+            "multiple_choice": [
+              {
+                "question": "What does each node in a decision tree represent?",
+                "choices": {
+                  "A": "A test on an attribute",
+                  "B": "A final decision",
+                  "C": "A series of events",
+                  "D": "A random outcome"
+                },
+                "correct": "A",
+                "explanation": "Each node in a decision tree represents a test on an attribute, as stated on page 2 of the source material.",
+                "source_page": 2,
+                "source_text": "Each node represents a test on an attribute and each branch is an outcome of that test."
+              }
+            ],
+            "short_answer": [
+              {
+                "question": "Describe the structure of a decision tree model.",
+                "ideal_answer": "A decision tree is a tree-like model that illustrates a series of events leading to certain decisions. Each node represents a test on an attribute, and each branch represents the outcome of that test.",
+                "source_page": 1,
+                "source_text": "A tree-like model that illustrates series of events leading to certain decisions."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Decision Tree Learning",
+      .....
+
+__________________________________________________________________________________________
+
+3. test_submissions collection
+[
+  {
+    "_id": {
+      "$oid": "67e58027c249135799e388be"
+    },
+    "user_id": "dddc6b71-d954-46ac-a044-35f1d5a441a5",
+    "test_id": "592e434f-191f-4ed8-a26a-696520e79104",
+    "study_guide_id": "67e548dc70c50bd3ba081d16",
+    "study_guide_title": "The Elements of Statistical Learning",
+    "questions": [
+      {
+        "question_id": "0",
+        "question": "What happens to the effectiveness of $k$-nearest-neighbor methods as dimensionality increases?",
+        "user_answer": "C",
+        "correct_answer": "C",
+        "is_correct": true,
+        "explanation": "The curse of dimensionality makes $k$-nearest-neighbor methods less effective in high dimensions due to increased sparsity of data.",
+        "notes": "",
+        "choices": {
+          "A": "They become more effective",
+          "B": "Their effectiveness remains constant",
+          "C": "They become less effective",
+          "D": "They require fewer data points"
+        },
+        "question_type": "multiple_choice",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      },
+      {
+        "question_id": "1",
+        "question": "How does the expected edge length $e_p(r)$ change with increasing dimension $p$?",
+        "user_answer": "B",
+        "correct_answer": "B",
+        "is_correct": true,
+        "explanation": "The expected edge length $e_p(r) = r^{1/p}$ increases with dimension, indicating that data points are further apart in higher dimensions.",
+        "notes": "",
+        "choices": {
+          "A": "It decreases",
+          "B": "It increases",
+          "C": "It remains constant",
+          "D": "It oscillates"
+        },
+        "question_type": "multiple_choice",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      },
+      {
+        "question_id": "2",
+        "question": "What is the relationship between sampling density and dimensionality?",
+        "user_answer": "A",
+        "correct_answer": "A",
+        "is_correct": true,
+        "explanation": "Sampling density is proportional to $N^{1/p}$, requiring exponentially larger samples in high dimensions to maintain the same density.",
+        "notes": "",
+        "choices": {
+          "A": "Sampling density decreases exponentially with dimension",
+          "B": "Sampling density increases linearly with dimension",
+          "C": "Sampling density is unaffected by dimension",
+          "D": "Sampling density increases exponentially with dimension"
+        },
+        "question_type": "multiple_choice",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      },
+      {
+        "question_id": "3",
+        "question": "In the context of high-dimensional data, how does the EPE of 1-nearest neighbor compare to least squares?",
+        "user_answer": "D",
+        "correct_answer": "C",
+        "is_correct": false,
+        "explanation": "The EPE of 1-nearest neighbor increases with dimension due to the curse of dimensionality, as shown in Figure 2.9.",
+        "notes": "",
+        "choices": {
+          "A": "EPE of 1-nearest neighbor decreases with dimension",
+          "B": "EPE of least squares decreases with dimension",
+          "C": "EPE of 1-nearest neighbor increases with dimension",
+          "D": "EPE of both methods remains constant"
+        },
+        "question_type": "multiple_choice",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      },
+      {
+        "question_id": "sa_0",
+        "question": "Explain the decomposition of mean squared error (MSE) and its components in the context of high-dimensional data.",
+        "user_answer_text": "The mean squared error (MSE) is decomposed into variance and bias squared: $MSE(x_0) = \\\\text{Var}_T(\\\\hat{y}_0) + \\\\text{Bias}^2(\\\\hat{y}_0)$. In high-dimensional data, the variance can increase due to sparsity, while bias may also increase if the model is too simple to capture the complexity of the data.",
+        "ideal_answer": "The mean squared error (MSE) is decomposed into variance and bias squared: $MSE(x_0) = \\text{Var}_T(\\hat{y}_0) + \\text{Bias}^2(\\hat{y}_0)$. In high-dimensional data, the variance can increase due to sparsity, while bias may also increase if the model is too simple to capture the complexity of the data.",
+        "is_correct": true,
+        "judgment": 0,
+        "feedback": "Great job!",
+        "reference_part": "",
+        "student_part": "",
+        "notes": "",
+        "question_type": "short_answer",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      },
+      {
+        "question_id": "sa_1",
+        "question": "Describe how the curse of dimensionality impacts nearest-neighbor methods and the implications for model design.",
+        "user_answer_text": "The curse of dimensionality implies that as the number of dimensions increases, the volume of the space grows exponentially, making data points sparse. Nearest-neighbor methods become less effective because the nearest neighbors are far away, leading to high variance and potential overfitting",
+        "ideal_answer": "The curse of dimensionality implies that as the number of dimensions increases, the volume of the space grows exponentially, making data points sparse. Nearest-neighbor methods become less effective because the nearest neighbors are far away, leading to high variance and potential overfitting. Model design must consider dimensionality reduction or alternative methods better suited for high-dimensional data.",
+        "is_correct": false,
+        "judgment": 1,
+        "feedback": "Your answer is incomplete. You correctly described how the curse of dimensionality affects nearest-neighbor methods, but you did not mention the implications for model design, such as considering dimensionality reduction or alternative methods for high-dimensional data.",
+        "reference_part": "Model design must consider dimensionality reduction or alternative methods better suited for high-dimensional data.",
+        "student_part": "",
+        "notes": "",
+        "question_type": "short_answer",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      }
+    ],
+    "score": 4,
+    "accuracy": 66.66666666666666,
+    "total_questions": 6,
+    "multiple_choice_count": 4,
+    "short_answer_count": 2,
+    "short_answer_correct": 1,
+    "time_taken": 45.2,
+    "submitted_at": {
+      "$date": "2025-03-27T16:43:19.199Z"
+    },
+    "status": "completed",
+    "wrong_questions": [
+      {
+        "question_id": "3",
+        "question": "In the context of high-dimensional data, how does the EPE of 1-nearest neighbor compare to least squares?",
+        "user_choice": "D",
+        "correct_answer": "C",
+        "wrong_count": 1
+      }
+    ]
+  },
+  .....
+]
+__________________________________________________________________________________________
+
+4. users collection
+[
+{
+  "_id": {
+    "$oid": "67d7b7f8f066e7a4e9ea251b"
+  },
+  "supabase_id": "243fabf3-befc-4628-ba3d-035521cb04c8",
+  "email": "nguyenthequang2003@gmail.com",
+  "username": "nguyenthequang2003_6h7h",
+  "name": "",
+  "created_at": "2025-03-17T05:49:09.069464Z",
+  "password": null,
+  "diagnostic_test_completed": false,
+  "study_log": [],
+  "preferences": {
+    "mode": "Learn",
+    "ai_assistance": true
+  }, 
+  .....
+}]
+
+__________________________________________________________________________________________
+
+5. practice_test collection
+
+[
+    {
+    "_id": {
+        "$oid": "67e56708cb2d24b1f9dfc452"
+    },
+    "practice_test_id": "8bd8fcdc-4c03-465e-b254-92cfe90cb8a6",
+    "study_guide_title": "The Elements of Statistical Learning",
+    "section_title": "15.3 Details of Random Forests",
+    "questions": [
+        {
+        "question": "What is the primary purpose of using out-of-bag (OOB) samples in random forests?",
+        "choices": {
+            "A": "To increase the size of the training dataset",
+            "B": "To estimate the error of the model",
+            "C": "To select the best features for the model",
+            "D": "To improve the computational efficiency of the model"
+        },
+        "correct": "B",
+        "explanation": "OOB samples are used to estimate the error of the model, similar to N-fold cross-validation.",
+        "source_page": 592,
+        "source_text": "OOB error estimate is similar to N-fold cross-validation."
+        },
+        {
+        "question": "How is variable importance measured in a random forest?",
+        "choices": {
+            "A": "By calculating the correlation with the target variable",
+            "B": "By measuring the decrease in accuracy when permuting the variable",
+            "C": "By counting the number of times the variable is used in splits",
+            "D": "By the size of the variable's coefficient in the model"
+        },
+        "correct": "B",
+        "explanation": "Variable importance is measured by the decrease in accuracy when permuting the variable in the OOB samples.",
+        "source_page": 593,
+        "source_text": "Variable importance is computed by permuting OOB samples."
+        },
+        {
+        "question": "What do proximity plots in random forests represent?",
+        "choices": {
+            "A": "The distribution of feature values",
+            "B": "The error rates of different trees",
+            "C": "The closeness of observations in a random forest",
+            "D": "The frequency of variable selection"
+        },
+        "correct": "C",
+        "explanation": "Proximity plots show the closeness of observations, often represented using multidimensional scaling.",
+        "source_page": 595,
+        "source_text": "Proximity plots are represented in two dimensions using multidimensional scaling."
+        }
+    ],
+    "short_answer": [
+        {
+        "question": "Explain how out-of-bag (OOB) error estimation is similar to N-fold cross-validation and why it is beneficial in the context of random forests.",
+        "ideal_answer": "OOB error estimation is similar to N-fold cross-validation because it uses a subset of data not seen by the model during training to estimate the model's error. This method is beneficial in random forests as it provides an unbiased error estimate without the need for a separate validation set, thus making efficient use of the available data.",
+        "source_page": 592,
+        "source_text": "OOB error estimate is similar to N-fold cross-validation."
+        },
+        {
+        "question": "Describe how variable importance is determined using Gini impurity and randomization in random forests.",
+        "ideal_answer": "Variable importance in random forests can be determined by measuring the increase in the model's error rate when the values of a variable are permuted. This is often done using the Gini impurity index, where a higher increase in error indicates greater importance of the variable. Randomization helps in assessing the impact of each variable on the model's predictive power.",
+        "source_page": 594,
+        "source_text": "Figure 15.5 shows variable importance plots using Gini and randomization."
+        }
+    ],
+    "source_texts": [],
+    "source_pages": []
+    },....
+]
+__________________________________________________________________________________________
+
+6. hints collection
+[
+  {
+    "_id": {
+      "$oid": "67e570a4cb2d24b1f9dfc454"
+    },
+    "user_id": "dddc6b71-d954-46ac-a044-35f1d5a441a5",
+    "test_id": "b7e091bd-0895-4ef4-bc15-38ebfb30c52c",
+    "question_id": "sa_0",
+    "hint": "Based on page 13, consider that the decision boundary $x^T\\hat{\\beta} = 0.5$ acts as a line separating the classes in the 2D plot. To understand how it divides the two classes, think about the conditions that classify points as ORANGE, which occur when $x^T \\hat{\\beta} > 0.5$. This means that on one side of this line, all points are predicted to belong to the ORANGE class, providing insight into how the data is distributed relative to this linear boundary.",
+    "created_at": "2025-03-27T15:37:08.695169+00:00",
+    "source_context": {
+      "topic": "2.3 Two Simple Approaches to Prediction: Least Squares and Nearest Neighbors",
+      "key_points": [],
+      "explanation": "",
+      "source_page": 13,
+      "source_text": "The set of points in \\mathbb{R}^2 classified as ORANGE corresponds to \\{ x : x^T \\hat{\\beta} > 0.5 \\}, indicated in Figure 2.1, and the two predicted classes are separated by the decision boundary \\{ x : x^T \\hat{\\beta} = 0.5 \\}, which is linear in this case.",
+      "context": [],
+      "document_name": null,
+      "collection_name": "ML",
+      "colivara_source_page": "13"
+    }
+  },
+  ...
+]
+__________________________________________________________________________________________
+
+7. question_chat_histories collection
+
+[
+  {
+    "_id": {
+      "$oid": "67e37b2eb466bacb8766f42d"
+    },
+    "test_id": "028e65ea-0880-4ce2-ad8f-41658a88105d",
+    "user_id": "dddc6b71-d954-46ac-a044-35f1d5a441a5",
+    "question_id": "sa_0",
+    "created_at": "2025-03-26T03:57:34.481552+00:00",
+    "history": [
+      {
+        "role": "user",
+        "content": "what is a decision tree"
+      },
+      {
+        "role": "assistant",
+        "content": "Based on page 4, a decision tree is not directly mentioned in the provided material. However, in general, a decision tree is a graphical representation used to make decisions and visualize the possible outcomes of those decisions. It consists of nodes representing decisions or events and branches representing possible consequences or paths. Decision trees are commonly used in statistical analysis, machine learning, and decision-making processes to outline strategies and assess risks or potential benefits."
+      }
+    ],
+    "updated_at": "2025-03-26T03:57:34.481505+00:00"
+  },
+  ...
+]__________________________________________________________________________________________
+
+8. test_analytics collection
+
+[
+  {
+    "_id": {
+      "$oid": "67d7b85f7caef6507bb71874"
+    },
+    "user_id": "243fabf3-befc-4628-ba3d-035521cb04c8",
+    "average_accuracy": 90.91,
+    "average_score": 10,
+    "latest_test": {
+      "user_id": "243fabf3-befc-4628-ba3d-035521cb04c8",
+      "test_id": "cd69346c-fd6d-4c66-897d-4f7fa95635b3",
+      "study_guide_id": "67cdb404678a1f223fe54cb0",
+      "study_guide_title": "Introduction To Computing",
+      "questions": [
+        {
+          "question_id": "0",
+          "question": "Which of the following sequences correctly represents the basic stages of information processing?",
+          "user_answer": "A",
+          "correct_answer": "A",
+          "is_correct": true,
+          "explanation": "The basic stages of information processing are: Input (collection of data), Processing (converting data into usable information), Output (presenting information), and Feedback (evaluating and refining the process).",
+          "notes": "",
+          "choices": {
+            "A": "Input, Processing, Output, Feedback",
+            "B": "Input, Output, Processing, Feedback",
+            "C": "Output, Processing, Input, Feedback",
+            "D": "Feedback, Input, Output, Processing"
+          }
+        },
+        {
+          "question_id": "1",
+          "question": "What is the primary purpose of feedback in information processes?",
+          "user_answer": "B",
+          "correct_answer": "B",
+          "is_correct": true,
+          "explanation": "Feedback is used to evaluate and refine processes, ensuring effective and efficient information production.",
+          "notes": "",
+          "choices": {
+            "A": "To increase the speed of data input",
+            "B": "To revise and improve the process",
+            "C": "To enhance the design of output forms",
+            "D": "To streamline technological resources"
+          }
+        },
+        {
+          "question_id": "2",
+          "question": "Which of the following best describes data processing?",
+          "user_answer": "C",
+          "correct_answer": "C",
+          "is_correct": true,
+          "explanation": "Data processing involves the manipulation of raw data to produce meaningful and useful information, typically by means of algorithms or computational methods.",
+          "notes": "",
+          "choices": {
+            "A": "The interpretation of processed information",
+            "B": "The transmission of data over networks",
+            "C": "The manipulation of collected data to produce meaningful information",
+            "D": "The generation of random data points"
+          }
+        },
+        {
+          "question_id": "3",
+          "question": "What distinguishes information from raw data in the context of information processes?",
+          "user_answer": "C",
+          "correct_answer": "C",
+          "is_correct": true,
+          "explanation": "Information is derived by processing raw data, adding context, meaning, and value that make it useful for decision-making.",
+          "notes": "",
+          "choices": {
+            "A": "Information is always numeric",
+            "B": "Information is always stored digitally",
+            "C": "Information is data that has been processed to be useful",
+            "D": "Information cannot be altered once created"
+          }
+        },
+        {
+          "question_id": "4",
+          "question": "Which of the following best defines a physical process?",
+          "user_answer": "A",
+          "correct_answer": "A",
+          "is_correct": true,
+          "explanation": "A physical process involves tangible actions or transformations, such as chemical reactions or mechanical movements, that occur in the physical world.",
+          "notes": "",
+          "choices": {
+            "A": "An interaction involving physical changes or movements in the material world.",
+            "B": "The manipulation and organization of data to produce information.",
+            "C": "An algorithm executing tasks within a computer system.",
+            "D": "The encoding and transmission of information across networks."
+          }
+        },
+        {
+          "question_id": "5",
+          "question": "What distinguishes an information process from a physical process?",
+          "user_answer": "B",
+          "correct_answer": "B",
+          "is_correct": true,
+          "explanation": "Information processes revolve around the manipulation of data, such as sorting, analysis, or searching. In contrast, physical processes are concerned with physical interactions and transformations.",
+          "notes": "",
+          "choices": {
+            "A": "Information processes depend solely on natural phenomena.",
+            "B": "Information processes are concerned with data handling, whereas physical processes deal with material interactions.",
+            "C": "Only physical processes involve computing devices.",
+            "D": "Information processes always require human intervention."
+          }
+        },
+        {
+          "question_id": "6",
+          "question": "Which of the following is a real-life example of an information process?",
+          "user_answer": "B",
+          "correct_answer": "B",
+          "is_correct": true,
+          "explanation": "Sorting a list of names is an activity focused on data manipulation, providing an example of an information process. This doesn't involve any physical substance transformation.",
+          "notes": "",
+          "choices": {
+            "A": "Chopping wood for a campfire.",
+            "B": "A computer sorting a list of names alphabetically.",
+            "C": "Water boiling in a pot.",
+            "D": "A car engine converting fuel to energy."
+          }
+        },
+        {
+          "question_id": "7",
+          "question": "Which of the following best describes a mechanical procedure?",
+          "user_answer": "A",
+          "correct_answer": "A",
+          "is_correct": true,
+          "explanation": "A mechanical procedure is characterized by a well-defined, step-by-step approach that is consistent and unchanging, aimed at achieving specific results.",
+          "notes": "",
+          "choices": {
+            "A": "A systematic method to achieve a particular result without variation.",
+            "B": "A random approach to problem-solving.",
+            "C": "A flexible process tailored to individual cases.",
+            "D": "An intuitive understanding with little structure."
+          }
+        },
+        {
+          "question_id": "8",
+          "question": "Which industry primarily relies on mechanical procedures for their operations?",
+          "user_answer": "C",
+          "correct_answer": "C",
+          "is_correct": true,
+          "explanation": "Automobile manufacturing involves precision and consistency, often using mechanical procedures to ensure the quality and efficiency of production.",
+          "notes": "",
+          "choices": {
+            "A": "Television production",
+            "B": "Software development",
+            "C": "Automobile manufacturing",
+            "D": "Housekeeping services"
+          }
+        },
+        {
+          "question_id": "9",
+          "question": "What is a potential disadvantage of relying heavily on mechanical procedures?",
+          "user_answer": "C",
+          "correct_answer": "C",
+          "is_correct": true,
+          "explanation": "While mechanical procedures are effective for routine tasks, they may struggle to adjust quickly to unexpected changes or unique situations.",
+          "notes": "",
+          "choices": {
+            "A": "Enhanced consistency and reliability",
+            "B": "Increased creativity and innovation",
+            "C": "Difficulty adapting to unusual situations",
+            "D": "Faster completion of tasks"
+          }
+        },
+        {
+          "question_id": "10",
+          "question": "In a mechanical procedure, what is meant by 'algorithmic process'?",
+          "user_answer": "A",
+          "correct_answer": "C",
+          "is_correct": false,
+          "explanation": "An algorithmic process is a core component of mechanical procedures, involving a series of defined steps to perform specific tasks systematically.",
+          "notes": "",
+          "choices": {
+            "A": "A creative process based on artistic flair",
+            "B": "A non-systematic approach to task completion",
+            "C": "A logical sequence of rules or calculations designed to execute certain tasks",
+            "D": "An ineffective, outdated method of doing work"
+          }
+        }
+      ],
+      "score": 10,
+      "accuracy": 90.9090909090909,
+      "total_questions": 11,
+      "time_taken": 25.11,
+      "submitted_at": {
+        "$date": "2025-03-17T05:51:27.112Z"
+      },
+      "status": "completed"
+    },
+    "recent_wrong_questions": [
+      {
+        "question_id": "10",
+        "question": "In a mechanical procedure, what is meant by 'algorithmic process'?",
+        "user_choice": "A",
+        "correct_answer": "C",
+        "user_answer_text": "A creative process based on artistic flair",
+        "correct_answer_text": "A logical sequence of rules or calculations designed to execute certain tasks",
+        "wrong_count": 1
+      }
+    ],
+    "total_tests": 1,
+    "weekly_progress": [
+      {
+        "week_start": "2025-03-17T05:51:27.128795+00:00",
+        "average_accuracy": 90.91
+      }
+    ]
+  },
+  ...
+]
+
+__________________________________________________________________________________________ 
+9. user_sessions collection
+[
+{
+  "_id": {
+    "$oid": "67e548e6bfb554b4c408e348"
+  },
+  "session_id": "80b4a4b9-d049-4c41-9462-49fb0375bf6e",
+  "session_start": "2025-03-27T12:47:34.736612+00:00",
+  "session_end": "2025-03-28T00:26:16.881920+00:00",
+  "duration_seconds": 41922,
+  "device": "browser",
+  "user_id": "dddc6b71-d954-46ac-a044-35f1d5a441a5",
+  "is_anonymous": false
+},
+{
+  "_id": {
+    "$oid": "67e5f35b441966d9b5ab221b"
+  },
+  "session_id": "84b53731-6988-48bd-9bd4-cfc300a6045f",
+  "session_start": "2025-03-28T00:54:51.652797+00:00",
+  "session_end": null,
+  "duration_seconds": 0,
+  "device": "browser",
+  "user_id": "dddc6b71-d954-46ac-a044-35f1d5a441a5",
+  "is_anonymous": false
+},...]
+
+__________________________________________________________________________________________
+
+10. study_guides_analytics
+
+[
+{
+  "_id": {
+    "$oid": "67e35b57b466bacb8766f426"
+  },
+  "study_guide_id": "67e2a9de4976f98ce6db833a",
+  "user_id": "dddc6b71-d954-46ac-a044-35f1d5a441a5",
+  "average_accuracy": 50,
+  "average_score": 1,
+  "last_updated": "2025-03-26T04:57:08.657351+00:00",
+  "latest_test": {
+    "_id": "67e38924a1173d53456f51da",
+    "user_id": "dddc6b71-d954-46ac-a044-35f1d5a441a5",
+    "test_id": "028e65ea-0880-4ce2-ad8f-41658a88105d",
+    "study_guide_id": "67e2a9de4976f98ce6db833a",
+    "study_guide_title": "Decision Trees and Random Forests",
+    "questions": [
+      {
+        "question_id": "0",
+        "question": "What does each node in a decision tree represent?",
+        "user_answer": "A",
+        "correct_answer": "A",
+        "is_correct": true,
+        "explanation": "Each node in a decision tree represents a test on an attribute, as stated on page 2 of the source material.",
+        "notes": "",
+        "choices": {
+          "A": "A test on an attribute",
+          "B": "A final decision",
+          "C": "A series of events",
+          "D": "A random outcome"
+        },
+        "question_type": "multiple_choice",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      },
+      {
+        "question_id": "sa_0",
+        "question": "Describe the structure of a decision tree model.",
+        "user_answer_text": "A decision tree is a tree-like model that illustrates a series of events leading to certain decisions. ",
+        "ideal_answer": "A decision tree is a tree-like model that illustrates a series of events leading to certain decisions. Each node represents a test on an attribute, and each branch represents the outcome of that test.",
+        "is_correct": false,
+        "judgment": 1,
+        "feedback": "Your answer is partially correct. You correctly described a decision tree as a tree-like model illustrating a series of events leading to decisions, but you missed explaining how each node represents a test on an attribute and each branch represents the outcome of that test.",
+        "reference_part": "Each node represents a test on an attribute, and each branch represents the outcome of that test.",
+        "student_part": "",
+        "notes": "",
+        "question_type": "short_answer",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      }
+    ],
+    "score": 1,
+    "accuracy": 50,
+    "total_questions": 2,
+    "multiple_choice_count": 1,
+    "short_answer_count": 1,
+    "short_answer_correct": 0,
+    "time_taken": 10.61,
+    "submitted_at": {
+      "$date": "2025-03-26T04:57:08.606Z"
+    },
+    "status": "completed",
+    "guide_type": "slides"
+  },
+  "recent_wrong_questions": [
+    {
+      "question_id": "sa_0",
+      "question": "Describe the structure of a decision tree model.",
+      "user_choice": "Unknown Answer",
+      "correct_answer": "Unknown Answer",
+      "user_answer_text": "A decision tree is a tree-like model that illustrates a series of events leading to certain decisions. ",
+      "correct_answer_text": "Unknown Answer",
+      "wrong_count": 1
+    }
+  ],
+  "study_guide_title": "Decision Trees and Random Forests",
+  "total_tests": 1,
+  "weekly_progress": [
+    {
+      "week_start": "2025-03-24T04:57:08.657336+00:00",
+      "average_accuracy": 50
+    }
+  ],
+  "guide_type": "slides"
+},
+{
+  "_id": {
+    "$oid": "67e4944b3cb3d6d996fa5b35"
+  },
+  "study_guide_id": "67cdb404678a1f223fe54cb0",
+  "user_id": "34df4602-ed08-4c69-b385-f256d0139520",
+  "average_accuracy": 0,
+  "average_score": 0,
+  "last_updated": "2025-03-26T23:56:59.788164+00:00",
+  "latest_test": null,
+  "message": "No test data available for this study guide.",
+  "recent_wrong_questions": [],
+  "total_tests": 0,
+  "weekly_progress": []
+},
+{
+  "_id": {
+    "$oid": "67e4953f3cb3d6d996fa5b36"
+  },
+  "study_guide_id": "67cdb404678a1f223fe54cb0",
+  "user_id": "99a0925d-447e-4cbb-8b9d-09bd19437316",
+  "average_accuracy": 0,
+  "average_score": 0,
+  "last_updated": "2025-03-27T00:01:03.824422+00:00",
+  "latest_test": null,
+  "message": "No test data available for this study guide.",
+  "recent_wrong_questions": [],
+  "total_tests": 0,
+  "weekly_progress": []
+},
+{
+  "_id": {
+    "$oid": "67e577a92be89f7dc58b13ae"
+  },
+  "user_id": "dddc6b71-d954-46ac-a044-35f1d5a441a5",
+  "study_guide_id": "67e548dc70c50bd3ba081d16",
+  "average_accuracy": 66.67,
+  "average_score": 4,
+  "last_updated": "2025-03-27T16:43:19.233282+00:00",
+  "latest_test": {
+    "_id": "67e58027c249135799e388be",
+    "user_id": "dddc6b71-d954-46ac-a044-35f1d5a441a5",
+    "test_id": "592e434f-191f-4ed8-a26a-696520e79104",
+    "study_guide_id": "67e548dc70c50bd3ba081d16",
+    "study_guide_title": "The Elements of Statistical Learning",
+    "questions": [
+      {
+        "question_id": "0",
+        "question": "What happens to the effectiveness of $k$-nearest-neighbor methods as dimensionality increases?",
+        "user_answer": "C",
+        "correct_answer": "C",
+        "is_correct": true,
+        "explanation": "The curse of dimensionality makes $k$-nearest-neighbor methods less effective in high dimensions due to increased sparsity of data.",
+        "notes": "",
+        "choices": {
+          "A": "They become more effective",
+          "B": "Their effectiveness remains constant",
+          "C": "They become less effective",
+          "D": "They require fewer data points"
+        },
+        "question_type": "multiple_choice",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      },
+      {
+        "question_id": "1",
+        "question": "How does the expected edge length $e_p(r)$ change with increasing dimension $p$?",
+        "user_answer": "B",
+        "correct_answer": "B",
+        "is_correct": true,
+        "explanation": "The expected edge length $e_p(r) = r^{1/p}$ increases with dimension, indicating that data points are further apart in higher dimensions.",
+        "notes": "",
+        "choices": {
+          "A": "It decreases",
+          "B": "It increases",
+          "C": "It remains constant",
+          "D": "It oscillates"
+        },
+        "question_type": "multiple_choice",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      },
+      {
+        "question_id": "2",
+        "question": "What is the relationship between sampling density and dimensionality?",
+        "user_answer": "A",
+        "correct_answer": "A",
+        "is_correct": true,
+        "explanation": "Sampling density is proportional to $N^{1/p}$, requiring exponentially larger samples in high dimensions to maintain the same density.",
+        "notes": "",
+        "choices": {
+          "A": "Sampling density decreases exponentially with dimension",
+          "B": "Sampling density increases linearly with dimension",
+          "C": "Sampling density is unaffected by dimension",
+          "D": "Sampling density increases exponentially with dimension"
+        },
+        "question_type": "multiple_choice",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      },
+      {
+        "question_id": "3",
+        "question": "In the context of high-dimensional data, how does the EPE of 1-nearest neighbor compare to least squares?",
+        "user_answer": "D",
+        "correct_answer": "C",
+        "is_correct": false,
+        "explanation": "The EPE of 1-nearest neighbor increases with dimension due to the curse of dimensionality, as shown in Figure 2.9.",
+        "notes": "",
+        "choices": {
+          "A": "EPE of 1-nearest neighbor decreases with dimension",
+          "B": "EPE of least squares decreases with dimension",
+          "C": "EPE of 1-nearest neighbor increases with dimension",
+          "D": "EPE of both methods remains constant"
+        },
+        "question_type": "multiple_choice",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      },
+      {
+        "question_id": "sa_0",
+        "question": "Explain the decomposition of mean squared error (MSE) and its components in the context of high-dimensional data.",
+        "user_answer_text": "The mean squared error (MSE) is decomposed into variance and bias squared: $MSE(x_0) = \\\\text{Var}_T(\\\\hat{y}_0) + \\\\text{Bias}^2(\\\\hat{y}_0)$. In high-dimensional data, the variance can increase due to sparsity, while bias may also increase if the model is too simple to capture the complexity of the data.",
+        "ideal_answer": "The mean squared error (MSE) is decomposed into variance and bias squared: $MSE(x_0) = \\text{Var}_T(\\hat{y}_0) + \\text{Bias}^2(\\hat{y}_0)$. In high-dimensional data, the variance can increase due to sparsity, while bias may also increase if the model is too simple to capture the complexity of the data.",
+        "is_correct": true,
+        "judgment": 0,
+        "feedback": "Great job!",
+        "reference_part": "",
+        "student_part": "",
+        "notes": "",
+        "question_type": "short_answer",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      },
+      {
+        "question_id": "sa_1",
+        "question": "Describe how the curse of dimensionality impacts nearest-neighbor methods and the implications for model design.",
+        "user_answer_text": "The curse of dimensionality implies that as the number of dimensions increases, the volume of the space grows exponentially, making data points sparse. Nearest-neighbor methods become less effective because the nearest neighbors are far away, leading to high variance and potential overfitting",
+        "ideal_answer": "The curse of dimensionality implies that as the number of dimensions increases, the volume of the space grows exponentially, making data points sparse. Nearest-neighbor methods become less effective because the nearest neighbors are far away, leading to high variance and potential overfitting. Model design must consider dimensionality reduction or alternative methods better suited for high-dimensional data.",
+        "is_correct": false,
+        "judgment": 1,
+        "feedback": "Your answer is incomplete. You correctly described how the curse of dimensionality affects nearest-neighbor methods, but you did not mention the implications for model design, such as considering dimensionality reduction or alternative methods for high-dimensional data.",
+        "reference_part": "Model design must consider dimensionality reduction or alternative methods better suited for high-dimensional data.",
+        "student_part": "",
+        "notes": "",
+        "question_type": "short_answer",
+        "topic_id": "unknown",
+        "topic_name": "Unknown Topic",
+        "confidence_level": 0.5
+      }
+    ],
+    "score": 4,
+    "accuracy": 66.66666666666666,
+    "total_questions": 6,
+    "multiple_choice_count": 4,
+    "short_answer_count": 2,
+    "short_answer_correct": 1,
+    "time_taken": 45.2,
+    "submitted_at": {
+      "$date": "2025-03-27T16:43:19.199Z"
+    },
+    "status": "completed",
+    "wrong_questions": [
+      {
+        "question_id": "3",
+        "question": "In the context of high-dimensional data, how does the EPE of 1-nearest neighbor compare to least squares?",
+        "user_choice": "D",
+        "correct_answer": "C",
+        "wrong_count": 1
+      }
+    ]
+  },
+  "recent_wrong_questions": [
+    {
+      "question_id": "3",
+      "question": "In the context of high-dimensional data, how does the EPE of 1-nearest neighbor compare to least squares?",
+      "user_choice": "D",
+      "correct_answer": "C",
+      "user_answer_text": "EPE of both methods remains constant",
+      "correct_answer_text": "EPE of 1-nearest neighbor increases with dimension",
+      "wrong_count": 1
+    },
+    {
+      "question_id": "sa_1",
+      "question": "Describe how the curse of dimensionality impacts nearest-neighbor methods and the implications for model design.",
+      "user_choice": "Unknown Answer",
+      "correct_answer": "Unknown Answer",
+      "user_answer_text": "The curse of dimensionality implies that as the number of dimensions increases, the volume of the space grows exponentially, making data points sparse. Nearest-neighbor methods become less effective because the nearest neighbors are far away, leading to high variance and potential overfitting",
+      "correct_answer_text": "Unknown Answer",
+      "wrong_count": 1
+    }
+  ],
+  "study_guide_title": "The Elements of Statistical Learning",
+  "total_tests": 1,
+  "weekly_progress": [
+    {
+      "week_start": "2025-03-24T16:43:19.233274+00:00",
+      "average_accuracy": 66.67
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "67e5805d2be89f7dc58b13af"
+  },
+  "user_id": "dddc6b71-d954-46ac-a044-35f1d5a441a5",
+  "study_guide_id": "67e3d99f28c778deb1a856d5",
+  "average_accuracy": 0,
+  "average_score": 0,
+  "last_updated": "2025-03-27T16:44:13.836132+00:00",
+  "latest_test": null,
+  "message": "No test data available for this study guide.",
+  "recent_wrong_questions": [],
+  "total_tests": 0,
+  "weekly_progress": []
+}]
+
+__________________________________________________________________________________________
+
+11. topic_mastery collection
+
+[
+  {
+    "_id": {
+      "$oid": "67e76ecfd9117c5af816d942"
+    },
+    "study_guide_id": "67e5f351a177b7f12fac20ba",
+    "topic_id": "20.2 Soft K-means clustering",
+    "user_id": "dddc6b71-d954-46ac-a044-35f1d5a441a5",
+    "accuracy_rate": 0,
+    "confidence_score": 73.33333333333334,
+    "last_interaction": {
+      "$date": "2025-03-29T03:53:51.155Z"
+    },
+    "mastery_score": 14.96666666666667,
+    "question_exposure_count": 1,
+    "recency_weight": 1,
+    "section_title": "20.2 Soft K-means clustering",
+    "study_guide_title": "Information Theory, Inference and Learning Algorithms",
+    "topic_name": "20.2 Soft K-means clustering"
+  },
+  {
+    "_id": {
+      "$oid": "67e76f29d9117c5af816d943"
+    },
+    "study_guide_id": "67e5f351a177b7f12fac20ba",
+    "topic_id": "20.3 Conclusion",
+    "user_id": "dddc6b71-d954-46ac-a044-35f1d5a441a5",
+    "accuracy_rate": 100,
+    "confidence_score": 80,
+    "last_interaction": {
+      "$date": "2025-03-29T03:55:21.533Z"
+    },
+    "mastery_score": 66.3,
+    "question_exposure_count": 1,
+    "recency_weight": 1,
+    "section_title": "20.3 Conclusion",
+    "study_guide_title": "Information Theory, Inference and Learning Algorithms",
+    "topic_name": "20.3 Conclusion"
+  },
+  .....
+]

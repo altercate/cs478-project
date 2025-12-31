@@ -1,0 +1,198 @@
+@startuml MongoDB ER Diagram
+
+' Styling
+skinparam class {
+  BackgroundColor White
+  ArrowColor #2c3e50
+  BorderColor #34495e
+}
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+' Main Collections
+entity "users" as users {
+  * _id: ObjectId
+  --
+  supabase_id: String
+  email: String
+  username: String
+  name: String
+  created_at: Date
+  password: String
+  diagnostic_test_completed: Boolean
+  study_log: Array
+  preferences: Object
+}
+
+entity "study_guides" as study_guides {
+  * _id: ObjectId
+  --
+  title: String
+  source_document: String
+  collection_name: String
+  topics: Array
+  chapters: Array
+}
+
+entity "study_guides_slides" as study_guides_slides {
+  * _id: ObjectId
+  --
+  title: String
+  source_document: String
+  collection_name: String
+  topics: Array
+}
+
+entity "practice_tests" as practice_tests {
+  * _id: ObjectId
+  --
+  practice_test_id: String
+  study_guide_id: String
+  study_guide_title: String
+  section_title: String
+  chapter_title: String
+  guide_type: String
+  questions: Array
+  short_answer: Array
+}
+
+entity "test_submissions" as test_submissions {
+  * _id: ObjectId
+  --
+  user_id: String
+  test_id: String
+  study_guide_id: String
+  study_guide_title: String
+  questions: Array
+  score: Number
+  accuracy: Number
+  submitted_at: Date
+  wrong_questions: Array
+}
+
+entity "hints" as hints {
+  * _id: ObjectId
+  --
+  user_id: String
+  test_id: String
+  question_id: String
+  hint: String
+  created_at: Date
+  source_context: Object
+}
+
+entity "question_chat_histories" as question_chat_histories {
+  * _id: ObjectId
+  --
+  user_id: String
+  test_id: String
+  question_id: String
+  created_at: Date
+  history: Array
+  updated_at: Date
+}
+
+entity "test_analytics" as test_analytics {
+  * _id: ObjectId
+  --
+  user_id: String
+  study_guide_id: String
+  average_accuracy: Number
+  average_score: Number
+  last_updated: Date
+  latest_test: Object
+  recent_wrong_questions: Array
+  total_tests: Number
+  weekly_progress: Array
+}
+
+entity "topic_mastery" as topic_mastery {
+  * _id: ObjectId
+  --
+  study_guide_id: String
+  topic_id: String
+  user_id: String
+  accuracy_rate: Number
+  confidence_score: Number
+  last_interaction: Date
+  mastery_score: Number
+  question_exposure_count: Number
+  recency_weight: Number
+  section_title: String
+  study_guide_title: String
+  topic_name: String
+}
+
+' Relationships
+users ||--o{ test_submissions : "submits"
+users ||--o{ hints : "receives"
+users ||--o{ question_chat_histories : "has"
+users ||--o{ test_analytics : "has"
+users ||--o{ topic_mastery : "has"
+
+study_guides ||--o{ practice_tests : "generates"
+study_guides_slides ||--o{ practice_tests : "generates"
+
+practice_tests ||--o{ test_submissions : "produces"
+practice_tests ||--o{ hints : "provides"
+practice_tests ||--o{ question_chat_histories : "contains"
+
+test_submissions ||--|| test_analytics : "contributes to"
+topic_mastery }o--|| study_guides : "relates to"
+topic_mastery }o--|| study_guides_slides : "relates to"
+
+@enduml 
+
+
+├── Dockerfile
+├── README.md
+├── app
+│   ├── database
+│   │   ├── connection.py
+│   │   └── init_db.py
+│   ├── main.py
+│   ├── middleware
+│   │   └── auth_middleware.py
+│   ├── models
+│   │   ├── log_model.py
+│   │   ├── question_model.py
+│   │   ├── rag_model.py
+│   │   ├── study_guide_model.py
+│   │   ├── tests_model.py
+│   │   ├── topic_model.py
+│   │   └── user_model.py
+│   ├── routes
+│   │   ├── logging_routes.py
+│   │   ├── mastery_routes.py
+│   │   ├── question_routes.py
+│   │   ├── rag_routes.py
+│   │   ├── study_guide_routes.py
+│   │   ├── tests_routes.py
+│   │   └── user_routes.py
+│   ├── schemas
+│   │   ├── bkt_schema.py
+│   │   ├── logging_schemas.py
+│   │   ├── question_schema.py
+│   │   ├── rag_schema.py
+│   │   ├── study_guide_schemas.py
+│   │   ├── tests_schema.py
+│   │   ├── topic_mastery_schemas.py
+│   │   └── user_schema.py
+│   ├── services
+│   │   ├── bkt_service.py
+│   │   ├── logging_service.py
+│   │   ├── mastery_service.py
+│   │   ├── question_service.py
+│   │   ├── rag_service.py
+│   │   ├── study_guide_service.py
+│   │   ├── tests_service.py
+│   │   └── user_service.py
+│   ├── study_guide_slides_fixed.py
+│   └── utils
+│       ├── analytics.ipynb
+│       ├── autograding.py
+│       └── messages.py
+├── docker-compose.prod.yml
+├── docker-compose.yml
+├── main.py
+├── requirements.txt

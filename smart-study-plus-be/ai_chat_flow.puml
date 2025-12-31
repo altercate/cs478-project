@@ -1,0 +1,66 @@
+@startuml AI Chat Flow
+
+actor User
+participant "FastAPI\n(rag_routes.py)" as API
+participant "RAG Service\n(rag_service.py)" as RAG
+participant "MongoDB" as DB
+participant "OpenAI API" as OpenAI
+
+== AI Chat ==
+
+User -> API: POST /chat
+activate API
+
+API -> RAG: generate_answer_with_history(user_id, test_id, question_id, message)
+activate RAG
+
+RAG -> DB: find practice test
+activate DB
+DB --> RAG: test document
+deactivate DB
+
+RAG -> DB: find chat history
+activate DB
+DB --> RAG: chat history
+deactivate DB
+
+RAG -> RAG: get_study_guide_context()
+activate RAG
+RAG -> DB: find study guide
+activate DB
+DB --> RAG: study guide document
+deactivate DB
+deactivate RAG
+
+RAG -> RAG: check_duplicate_question()
+activate RAG
+RAG -> DB: find existing answers
+activate DB
+DB --> RAG: existing answers
+deactivate DB
+deactivate RAG
+
+alt Duplicate Found
+    RAG --> API: existing answer
+    deactivate RAG
+    API --> User: JSON response with existing answer
+    deactivate API
+else No Duplicate
+    RAG -> OpenAI: generate answer with context and history
+    activate OpenAI
+    OpenAI --> RAG: answer text
+    deactivate OpenAI
+
+    RAG -> DB: insert chat record
+    activate DB
+    DB --> RAG: inserted_id
+    deactivate DB
+
+    RAG --> API: answer text
+    deactivate RAG
+
+    API --> User: JSON response with answer
+    deactivate API
+end
+
+@enduml 

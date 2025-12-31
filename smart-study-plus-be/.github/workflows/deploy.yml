@@ -1,0 +1,61 @@
+name: Deploy Backend
+
+on:
+    push:
+        branches:
+            - main
+
+jobs:
+    lint:
+        name: run lint checks
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v3
+
+            - name: Set up Python
+              uses: actions/setup-python@v4
+              with:
+                python-version: 3.11
+
+            - name: Install Dependencies
+              run: pip install flake8
+
+            - name: Run Lint
+              run: flake8 app --max-line-length=88 --ignore=F401,W292,E302,W293,W291,E501,E261,F841,W391,E203,E301,E266,E731,F541,E722,W503,E131,E117,E128,W504,E129,E305,F811,E303,E111,E114,E121,E122,E701,E126,E226,E116,E225,F821,E262,E402,E702
+
+    deploy:
+        name: Deploy Backend
+        runs-on: ubuntu-latest
+        needs: lint
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v3
+
+            - name: Create .env File
+              run: echo "${{ secrets.ENV_VARS }}" > .env
+            
+            - name: Build and Push Docker Image
+              run: |
+                docker build -t quang0802/smart-study-plus-be:latest .
+                echo "${{ secrets.DOCKERHUB_PASSWORD }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+                docker push quang0802/smart-study-plus-be:latest
+
+            - name: SSH into Server and Deploy
+              uses: appleboy/ssh-action@master
+              with:
+                host: ${{ secrets.SERVER_HOST }}
+                username: ${{ secrets.SERVER_USER }}
+                key: ${{ secrets.SERVER_SSH_KEY }}
+                script: |
+                  cd smart-study-plus-be
+                  git pull origin main
+                  docker pull quang0802/smart-study-plus-be:latest
+                  docker compose -f docker-compose.prod.yml down
+                  docker compose -f docker-compose.prod.yml up -d
+
+                  # Clean up old images (except latest)
+                  IMAGE_ID_TO_KEEP=$(docker images quang0802/smart-study-plus-be:latest -q)
+                  docker images quang0802/smart-study-plus-be -q | grep -v "$IMAGE_ID_TO_KEEP" | xargs -r docker rmi
+
+            
